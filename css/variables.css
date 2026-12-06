@@ -1,0 +1,20 @@
+:root {
+  /* YusufStock brand palette — extracted from the official logo */
+  --brand: #0b7ed8;        /* logo blue */
+  --brand-2: #6d3bd8;      /* logo purple */
+  --brand-grad: linear-gradient(135deg, #0b7ed8 0%, #6d3bd8 100%);
+  --accent: #fac168;       /* logo sun */
+  --bg: #f7f8fb; --surface: #ffffff; --surface-2: #eef1f6;
+  --text: #141c28; --text-2: #5b6572; --border: #dfe4ec;
+  --radius: 12px; --shadow: 0 2px 10px rgba(16, 24, 40, .08);
+  --lic-free: #15803d; --lic-cc: #1d4ed8; --lic-nc: #b45309; --lic-unknown: #6b7280;
+}
+[data-theme="dark"] {
+  --brand: #3aa0f0;
+  --brand-2: #8b5cf6;
+  --accent: #fac168;
+  --bg: #0d1117; --surface: #161d27; --surface-2: #1f2936;
+  --text: #e8edf3; --text-2: #9aa7b5; --border: #2a3646;
+  --shadow: 0 2px 12px rgba(0, 0, 0, .4);
+  --lic-free: #4ade80; --lic-cc: #60a5fa; --lic-nc: #fbbf24; --lic-unknown: #9ca3af;
+}

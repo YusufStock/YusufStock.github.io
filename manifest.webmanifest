@@ -1,0 +1,26 @@
+{
+  "name": "YusufStock | يوسف ستوك",
+  "short_name": "YusufStock",
+  "description": "Discover. Download. Create.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b7ed8",
+  "dir": "auto",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "assets/brand/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "scope": "/"
+}

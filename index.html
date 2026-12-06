@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YusufStock | يوسف ستوك — صور وفيديوهات ستوك مجانية</title>
+  <meta name="description" content="YusufStock: اكتشف وحمّل صورًا وفيديوهات ستوك مجانية من Openverse وWikimedia Commons وInternet Archive بتراخيص واضحة. Discover and download free stock images and videos with clear licenses." />
+  <link rel="canonical" href="https://yusufstock.github.io/" />
+  <meta property="og:url" content="https://yusufstock.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="YusufStock | يوسف ستوك" />
+  <meta property="og:description" content="Discover. Download. Create. اكتشف الوسائط، حمّلها، وابدع." />
+  <meta property="og:image" content="https://yusufstock.github.io/assets/brand/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="YusufStock | يوسف ستوك" />
+  <meta name="twitter:description" content="Discover. Download. Create." />
+  <meta name="keywords" content="Free Stock Photos, Free Stock Videos, Download Free Images, Free Video Footage, صور مجانية, تحميل صور, فيديوهات مجانية, صور عالية الجودة, مصادر صور مجانية" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b7ed8" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="splash" aria-hidden="true"><img src="assets/brand/logo-icon.png" alt="" /></div>
+  <header class="site-header">
+    <a class="brand" href="#/">
+      <img src="assets/brand/logo-icon-128.png" alt="YusufStock logo | شعار يوسف ستوك" width="34" height="34" />
+      <span>يوسف ستوك <small>YusufStock</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#/" data-i18n="navHome">الرئيسية</a>
+      <a href="#/search?q=&type=image" data-i18n="navImages">تصفح الصور</a>
+      <a href="#/search?q=&type=video" data-i18n="navVideos">تصفح الفيديوهات</a>
+      <a href="#/#categories" data-i18n="navCategories">التصنيفات</a>
+      <a href="pages/about.html" data-i18n="navAbout">عن المنصة</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button">☾</button>
+      <button id="lang-toggle" class="icon-btn lang-btn" type="button">English</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="view-home">
+      <div class="hero">
+        <h1><span data-i18n="heroTitle1">كل الوسائط التي تحتاجها،</span> <span class="accent" data-i18n="heroTitle2">في مكان واحد.</span></h1>
+        <p class="hero-sub" data-i18n="heroSub"></p>
+        <form id="search-form" class="search-bar" role="search">
+          <input id="search-input" type="search" data-i18n-ph="searchPlaceholder" autocomplete="off" />
+          <button class="btn btn-primary" type="submit" data-i18n="search">بحث</button>
+        </form>
+        <div class="type-tabs">
+          <button class="type-tab active" data-type="all" data-i18n="all">الكل</button>
+          <button class="type-tab" data-type="image" data-i18n="images">صور</button>
+          <button class="type-tab" data-type="video" data-i18n="videos">فيديوهات</button>
+        </div>
+        <div id="recent-searches" class="recent" hidden></div>
+      </div>
+
+      <section class="home-section" id="categories">
+        <h2 data-i18n="imageCategories">تصنيفات الصور</h2>
+        <div id="image-cats" class="chips"></div>
+      </section>
+      <section class="home-section">
+        <h2 data-i18n="videoCategories">تصنيفات الفيديو</h2>
+        <div id="video-cats" class="chips"></div>
+      </section>
+      <section class="home-section" id="discover">
+        <h2 data-i18n="featuredImages">صور مميزة</h2>
+        <div id="featured-images" class="strip"></div>
+        <h2 data-i18n="featuredVideos" style="margin-top:1.4rem">فيديوهات رائجة</h2>
+        <div id="featured-videos" class="strip"></div>
+        <p class="muted" data-i18n="featuredNote"></p>
+      </section>
+      <section class="home-section" id="categories-anchor"></section>
+      <section class="home-section">
+        <h2 data-i18n="providers">مصادر المحتوى</h2>
+        <div id="provider-pills" class="provider-pills"></div>
+        <p id="awaiting-note" class="muted"></p>
+      </section>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="view-results" hidden>
+      <form id="search-form-results" class="search-bar" role="search">
+        <input id="search-input-results" type="search" data-i18n-ph="searchPlaceholder" autocomplete="off" />
+        <button class="btn btn-primary" type="submit" data-i18n="search">بحث</button>
+      </form>
+      <div class="results-toolbar">
+        <div class="type-tabs small">
+          <button class="type-tab active" data-type="all" data-i18n="all">الكل</button>
+          <button class="type-tab" data-type="image" data-i18n="images">صور</button>
+          <button class="type-tab" data-type="video" data-i18n="videos">فيديوهات</button>
+        </div>
+        <div class="filters">
+          <label><span data-i18n="provider">المصدر</span>
+            <select id="filter-provider"></select></label>
+          <label><span data-i18n="orientation">الاتجاه</span>
+            <select id="filter-orientation">
+              <option value="any" data-i18n="any">الكل</option>
+              <option value="landscape" data-i18n="landscape">أفقي</option>
+              <option value="portrait" data-i18n="portrait">عمودي</option>
+              <option value="square" data-i18n="square">مربع</option>
+            </select></label>
+          <label><span data-i18n="license">الترخيص</span>
+            <select id="filter-license">
+              <option value="any" data-i18n="licenseAny">أي ترخيص</option>
+              <option value="cc0" data-i18n="licenseCC0">CC0 / ملك عام</option>
+              <option value="cc" data-i18n="licenseCC">المشاع الإبداعي</option>
+              <option value="commercial" data-i18n="licenseCommercial">مسموح تجاريًا</option>
+            </select></label>
+          <label><span data-i18n="duration">المدة</span>
+            <select id="filter-duration">
+              <option value="any" data-i18n="durAny">أي مدة</option>
+              <option value="short" data-i18n="durShort">أقل من 30 ثانية</option>
+              <option value="medium" data-i18n="durMed">30 ث – دقيقتان</option>
+              <option value="long" data-i18n="durLong">أكثر من دقيقتين</option>
+            </select></label>
+          <label><span data-i18n="res">الدقة</span>
+            <select id="filter-resolution">
+              <option value="any" data-i18n="resAny">أي حجم</option>
+              <option value="hd" data-i18n="resHd">HD أو أعلى</option>
+              <option value="4k" data-i18n="res4k">4K أو أعلى</option>
+            </select></label>
+          <label><span data-i18n="sort">الترتيب</span>
+            <select id="filter-sort">
+              <option value="relevance" data-i18n="relevance">الأكثر صلة</option>
+              <option value="newest" data-i18n="newest">الأحدث</option>
+              <option value="popular" data-i18n="popular">الأكثر شيوعًا</option>
+              <option value="resolution" data-i18n="resolution">الأعلى دقة</option>
+            </select></label>
+        </div>
+      </div>
+      <div id="results-status" class="results-status"></div>
+      <div id="results-grid" class="grid"></div>
+      <div class="load-more-wrap"><button id="load-more" class="btn btn-ghost" data-i18n="loadMore" hidden>تحميل المزيد</button></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><img src="assets/brand/logo-icon-128.png" alt="YusufStock" width="26" height="26" /><strong>YusufStock | يوسف ستوك</strong></div>
+    <p data-i18n="footerTagline"></p>
+    <nav class="footer-legal" aria-label="Legal">
+      <a href="pages/about.html" data-i18n="aboutFooter">عن يوسف ستوك</a>
+      <a href="pages/licensing.html" data-i18n="licensingFooter">التراخيص</a>
+      <a href="pages/terms.html" data-i18n="terms">شروط الاستخدام</a>
+      <a href="pages/privacy.html" data-i18n="privacy">سياسة الخصوصية</a>
+      <a href="pages/copyright.html" data-i18n="copyright">إشعار حقوق النشر</a>
+      <a href="pages/contact.html" data-i18n="contact">اتصل بنا</a>
+      <a href="pages/removal.html" data-i18n="removal">طلب إزالة محتوى</a>
+    </nav>
+  </footer>
+
+  <dialog id="modal" class="modal">
+    <button id="modal-close" class="modal-close" aria-label="Close">✕</button>
+    <div id="modal-body"></div>
+  </dialog>
+
+  <script>
+    window.addEventListener('load', () => setTimeout(() => document.getElementById('splash').classList.add('hidden'), 350));
+    setTimeout(() => document.getElementById('splash').classList.add('hidden'), 2500);
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
