@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.0] - 2026-12-07
+- Fix: Wikimedia Ogg Theora videos did not play in Chrome/Safari; modal now uses Commons WebM transcodes (videoinfo derivatives) with an honest fallback message and link to source if playback fails.
+- Fix: favicon.ico added at the root (was 404) and linked from all pages.
+- Fix: contact page placeholder note removed.
+- Fix: mobile header (nav clipped / actions wrapping) rebuilt for <=900px; verified 320-1280px, no overflow or overlap on home, results, about, contact. About page logo box-sizing overflow fixed.
+- Add: PWA service worker (sw.js) caching the static app shell only, offline.html fallback. Cross-origin requests (all media sources) are never intercepted or cached.
+- Fix: GitHub Actions deploy failed with 'Missing environment' (deploy job lacked environment: github-pages). Workflow corrected, least-privilege permissions, concurrency group.
+- Add: social links (Facebook, Instagram, TikTok, YouTube, X, Threads, Snapchat) from https://linktr.ee/yusufezzat in footer, About and Contact; official Simple Icons glyphs (CC0), inline SVG. WhatsApp and email intentionally NOT published (owner decision).
+
 ## [0.3.1] - 2026-12-07
 - Domain prepared for the official URL https://yusufstock.github.io: canonical, og:url, absolute og:image, robots Sitemap, sitemap.xml URLs, manifest start_url/scope. Not yet deployed — pending account creation approval.
 

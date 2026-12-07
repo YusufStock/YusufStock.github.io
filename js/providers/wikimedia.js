@@ -4,8 +4,18 @@ import { fetchJson, classifyLicense } from './http.js';
 const API = 'https://commons.wikimedia.org/w/api.php';
 const stripHtml = (s) => (s ? String(s).replace(/<[^>]*>/g, '').trim() : null);
 
+// Browsers (Chrome, Safari) cannot play Ogg Theora originals. Commons publishes
+// transcoded WebM/MP4 derivatives for those; prefer a playable one.
+function pickPlayable(ii) {
+  const mime = ii.mime || '';
+  if (/webm|mp4/.test(mime)) return ii.url;
+  const d = (ii.derivatives || []).slice().sort((a, b) => (b.width || 0) - (a.width || 0));
+  const pick = d.find((x) => /video\/webm/.test(x.type)) || d.find((x) => /video\/mp4/.test(x.type));
+  return pick ? pick.src : null;
+}
+
 function parseItem(page, type) {
-  const ii = (page.imageinfo || [])[0];
+  const ii = (page.imageinfo || page.videoinfo || [])[0];
   if (!ii) return null;
   const em = ii.extmetadata || {};
   const licenseName = stripHtml(em.LicenseShortName && em.LicenseShortName.value);
@@ -25,6 +35,7 @@ function parseItem(page, type) {
     duration: ii.duration || null,
     filesize: ii.size || null,
     mime: ii.mime || null,
+    playUrl: type === 'video' ? pickPlayable(ii) : null,
     creator: stripHtml(em.Artist && em.Artist.value),
     attribution: stripHtml(em.Attribution && em.Attribution.value),
     license: lic,
@@ -42,6 +53,7 @@ async function searchType({ query, page, perPage, timeoutMs, type }) {
     prop: 'imageinfo', iiprop: 'url|size|extmetadata|mime',
     iiurlwidth: '400', format: 'json', origin: '*',
   });
+  if (type === 'video') { params.set('prop', 'videoinfo'); params.delete('iiprop'); params.delete('iiurlwidth'); params.set('viprop', 'url|size|extmetadata|mime|derivatives'); params.set('viurlwidth', '400'); }
   const data = await fetchJson(`${API}?${params}`, { timeoutMs, headers: { 'User-Agent': 'YusufStock/1.0 (media search aggregator)' } });
   const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
   const items = pages.map((p) => parseItem(p, type)).filter(Boolean);

@@ -54,7 +54,7 @@ function boolLabel(v, lang) {
 export function modalHtml(it, lang) {
   const isVideo = it.type === 'video';
   const preview = isVideo
-    ? `<video controls preload="metadata" poster="${escapeHtml(it.thumb || '')}" src="${escapeHtml(it.full)}"></video>`
+    ? `<video controls preload="metadata" poster="${escapeHtml(it.thumb || '')}" src="${escapeHtml(it.playUrl || it.full)}"></video><p class="muted video-note" hidden>${lang === 'ar' ? 'تعذّر تشغيل هذا الفيديو داخل المتصفح (صيغة غير مدعومة). افتح المصدر الأصلي لمشاهدته أو تحميله.' : 'This video cannot play in your browser (unsupported format). Open the original source to watch or download it.'}</p>`
     : `<img src="${escapeHtml(it.full || it.thumb)}" alt="${escapeHtml(it.title)}" />`;
   const dims = it.width && it.height ? `${it.width} × ${it.height}` : null;
   const rows = [

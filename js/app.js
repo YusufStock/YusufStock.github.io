@@ -186,6 +186,8 @@ function applyFilterUI() {
 /* ---------- modal ---------- */
 function openModal(it) {
   $('#modal-body').innerHTML = modalHtml(it, state.lang);
+  const vid = $('#modal-body video');
+  if (vid) vid.addEventListener('error', () => { const n = $('#modal-body .video-note'); if (n) n.hidden = false; }, { once: true });
   $('#modal').showModal();
   const copyBtn = $('#copy-attribution');
   if (copyBtn) copyBtn.addEventListener('click', async () => {
